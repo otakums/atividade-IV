@@ -1,0 +1,113 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Aluno {
+    char nome[50];
+    int idade;
+    float nota;
+};
+
+
+void exibirAlunos(struct Aluno alunos[], int qtd) {
+    if (qtd == 0) {
+        printf("\nNenhum aluno cadastrado.\n");
+        return;
+    }
+
+    printf("\n===== LISTA DE ALUNOS =====\n");
+    for (int i = 0; i < qtd; i++) {
+        printf("\nAluno %d:\n", i);
+        printf("Nome: %s\n", alunos[i].nome);
+        printf("Idade: %d\n", alunos[i].idade);
+        printf("Nota: %.2f\n", alunos[i].nota);
+    }
+}
+
+
+void criarAluno(struct Aluno alunos[], int *qtd) {
+    if (*qtd >= 4) {
+        printf("\nLimite máximo de 4 alunos atingido!\n");
+        return;
+    }
+
+    printf("\n--- Cadastro de novo aluno ---\n");
+
+    printf("Nome: ");
+    scanf(" %49[^\n]", alunos[*qtd].nome);
+
+    printf("Idade: ");
+    scanf("%d", &alunos[*qtd].idade);
+
+    printf("Nota: ");
+    scanf("%f", &alunos[*qtd].nota);
+
+    (*qtd)++;
+
+    printf("\nAluno cadastrado com sucesso!\n");
+}
+
+
+void removerAluno(struct Aluno alunos[], int *qtd) {
+    if (*qtd == 0) {
+        printf("\nNenhum aluno para remover.\n");
+        return;
+    }
+
+    int indice;
+    printf("\nInforme o índice do aluno a remover (0 a %d): ", *qtd - 1);
+    scanf("%d", &indice);
+
+    if (indice < 0 || indice >= *qtd) {
+        printf("\nÍndice inválido!\n");
+        return;
+    }
+
+    
+    for (int i = indice; i < *qtd - 1; i++) {
+        alunos[i] = alunos[i + 1];
+    }
+
+    (*qtd)--;
+
+    printf("\nAluno removido com sucesso!\n");
+}
+
+int main() {
+    struct Aluno alunos[4];
+    int qtd = 0; 
+    int opcao;
+
+    do {
+        printf("\n===== MENU =====\n");
+        printf("1 - Criar novo aluno\n");
+        printf("2 - Exibir alunos\n");
+        printf("3 - Remover aluno\n");
+        printf("0 - Sair\n");
+        printf("Escolha uma opção: ");
+        scanf("%d", &opcao);
+
+        switch (opcao) {
+            case 1:
+                criarAluno(alunos, &qtd);
+                break;
+
+            case 2:
+                exibirAlunos(alunos, qtd);
+                break;
+
+            case 3:
+                removerAluno(alunos, &qtd);
+                break;
+
+            case 0:
+                printf("\nEncerrando programa...\n");
+                break;
+
+            default:
+                printf("\nOpção inválida!\n");
+        }
+
+    } while (opcao != 0);
+
+    return 0;
+}
