@@ -8,7 +8,7 @@ struct Aluno {
 
 int main() {
     
-    struct Aluno a1 = {"Maria Silva", 20, 8.7};
+    struct Aluno a1 = {"Gustavo", 20, 60 };
 
     
     printf("Nome: %s\n", a1.nome);
@@ -16,4 +16,5 @@ int main() {
     printf("Nota: %.2f\n", a1.nota);
 
     return 0;
+
 }
